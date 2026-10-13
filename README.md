@@ -18,6 +18,7 @@ the environment from scratch every session.
 
 | Skill | Description | URL |
 |---|---|---|
+| [General](site/plugins/cirrus/skills/general/SKILL.md) | Top level skill that describes how to use Cirrus including login access and checks to make before running code and scripts on Cirrus | `https://skills.cirrus.ac.uk/skills/general/SKILL.md` |
 | [Slurm](site/plugins/cirrus/skills/slurm/SKILL.md) | Submit, monitor and manage HPC jobs on Cirrus using the Slurm workload manager | `https://skills.cirrus.ac.uk/skills/slurm/SKILL.md` |
 | [Python](site/plugins/cirrus/skills/python/SKILL.md) | Install and manage Python environments on Cirrus using Conda (Miniforge), uv, or Cray Python | `https://skills.cirrus.ac.uk/skills/python/SKILL.md` |
 | [Modules](site/plugins/cirrus/skills/modules/SKILL.md) | Use the modules system, Cray Programming Environments, compiler wrappers (cc, CC, ftn), GNU and NVIDIA compilers, and profiling tools on Cirrus | `https://skills.cirrus.ac.uk/skills/modules/SKILL.md` |

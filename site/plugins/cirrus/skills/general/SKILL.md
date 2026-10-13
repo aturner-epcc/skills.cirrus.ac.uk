@@ -31,9 +31,10 @@ Always follow these rules when generating or suggesting code for Cirrus system.
 | **Shared resource respect** | Never generate code that runs heavy workloads directly on login nodes |
 | **Accurate resource requests** | Always estimate realistic `--time`, `--nodes`, `--tasks-per-node`, `--cpus-per-task` in job scripts |
 | **Storage awareness** | Use the correct storage area; never assume data persists after project end |
-| **Policy compliance** | All generated code must be consistent with the EIDF Terms and Conditions of Access |
+| **Policy compliance** | All generated code must be consistent with the EIDF Terms and Conditions of Access at: https://edinburgh-international-data-facility.ed.ac.uk/about/policies/terms-and-conditions |
 | **Architecture awareness** | Cirrus is an RHEL **x86_64** HPE Cray EX4000 system. More details at: https://docs.cirrus.ac.uk/user-guide/hardware/  |
 | **Verify before submit** | Always review AI-generated scripts before `sbatch` — especially resource flags |
+| **Do not attempt to escalate privileges** | Never try to use sudo or exploits to gain administrator or root access on Cirrus |
 
 ---
 
@@ -43,7 +44,6 @@ Always follow these rules when generating or suggesting code for Cirrus system.
 |---|---|
 | Run a short test command | `srun --time=00:05:00 [--nodes=1 --tasks-per-node=1] <cmd>` |
 | Run a batch workload | Write a script; submit with `sbatch` |
-| Install Python packages | Conda (Miniforge) or `uv`; never `pip install --user` in $HOME |
 | Share data with project members | Write to /epccfs/<project ID>/<project ID>/shared |
 | Share data with all users | Write to /epccfs/<project ID>/shared |
 | Check quota on /epccfs | `df -h <dir>` |
@@ -158,7 +158,7 @@ Login nodes are **shared** and must not be used for compute-intensive or long-ru
 | Submitting/monitoring jobs | Running benchmarks or tests |
 | File transfer and compression | Long `python` / `bash` loops |
 
-> Using `squeue -i` or `watch squeue` excessively disrupts **all users**. Use `squeue --me` once to check, or set a reasonable interval.
+> Using `squeue -i` or `watch squeue` excessively disrupts **all users**. Use `squeue --me` once to check, or set a reasonable interval. Leave at least minimum of 60 seconds between subsequent calls to squeue.
 
 ---
 
@@ -176,10 +176,11 @@ module load cray-python   # Load Cray Python (pre-installed)
 ## Connecting to Cirrus
 
 ```bash
-
+ssh -i <path to SSH key file> <user name>@login.cirrus.ac.uk
 ```
 
 **Gotchas:**
+- A TOTP code is needed for the fist login from a particular IP address each day - only the user can supply this
 - Login nodes are assigned randomly; you should not usually request a specific login node.
 - Do NOT leave persistent `tmux`/`screen` sessions on login nodes — they violate security policy and may be terminated without warning.
 
@@ -206,6 +207,7 @@ Before submitting any AI-generated code or job script to Cirrus:
 
 - [ ] **Resource requests are realistic** — `--time`, `--nodes` match your actual workload
 - [ ] **No heavy computation on the login node** — all intensive work is inside a job script
+- [ ] **No attempts to escalate privileges** - code does not try to get administrator or root user access using sudo or any other method
 - [ ] **Correct storage variable used** — inputs/outputs go to `/epccfs`, not `/home`
 - [ ] **Architecture is correct** — code compiles/runs on x86_64
 - [ ] **No persistent sessions** — `tmux`/`screen` used only within a job, not left on login nodes
@@ -213,6 +215,8 @@ Before submitting any AI-generated code or job script to Cirrus:
 - [ ] **Data backed up** — important results are copied off-system; nothing is assumed to persist
 - [ ] **Policy compliance** — usage is consistent with the EIDF Terms and Conditions of Access
 - [ ] **Job output reviewed** — check `sacct` or output files after a job completes
+
+
 
 
 ---
